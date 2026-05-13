@@ -808,7 +808,7 @@
         </div>
       </section>
 
-      <section id="about" class="reveal" data-reveal aria-labelledby="about-title">
+      <section id="about" aria-labelledby="about-title">
         <div class="section-grid">
           <div class="section-label">About</div>
           <div>
@@ -833,7 +833,7 @@
         </div>
       </section>
 
-      <section id="projects" class="reveal" data-reveal aria-labelledby="projects-title">
+      <section id="projects" aria-labelledby="projects-title">
         <div class="section-grid">
           <div class="section-label">Selected work</div>
           <div>
@@ -1170,7 +1170,7 @@
         </div>
       </section>
 
-      <section id="credentials" class="reveal" data-reveal aria-labelledby="credentials-title">
+      <section id="credentials" aria-labelledby="credentials-title">
         <div class="section-grid">
           <div class="section-label">Credentials</div>
           <div>
@@ -1276,7 +1276,7 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.02, rootMargin: '0px 0px 0px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px 0px 0px' });
 
         revealEls.forEach((el) => observer.observe(el));
       } else {
