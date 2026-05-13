@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Anirudh Mukund Kumar | Data Analyst Portfolio</title>
-  <meta name="description" content="Portfolio of Anirudh Mukund Kumar, aspiring data analyst focused on SQL, Python, Excel, Tableau, and Gen AI workflows." />
+  <meta name="description"
+    content="Portfolio of Anirudh Mukund Kumar, aspiring data analyst focused on SQL, Python, Excel, Tableau, and Gen AI workflows." />
   <meta name="color-scheme" content="light dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --bg: #f5f3ee;
@@ -59,8 +63,14 @@
       }
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       color: var(--ink);
@@ -76,9 +86,20 @@
       transition: background-color .25s ease, color .25s ease;
     }
 
-    a { color: inherit; text-decoration-color: color-mix(in oklch, var(--accent) 72%, transparent); text-underline-offset: 0.18em; }
-    a:hover { color: var(--accent); }
-    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    a {
+      color: inherit;
+      text-decoration-color: color-mix(in oklch, var(--accent) 72%, transparent);
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
 
     .page {
       width: min(1180px, calc(100% - 40px));
@@ -99,18 +120,6 @@
       backdrop-filter: blur(18px);
     }
 
-    .wordmark {
-      display: inline-grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--ink);
-      font-family: var(--serif);
-      font-size: 20px;
-      text-decoration: none;
-      background: var(--paper);
-    }
-
     .nav {
       display: flex;
       justify-content: center;
@@ -120,6 +129,7 @@
       letter-spacing: 0.08em;
       font-size: 12px;
     }
+
     .nav a {
       text-decoration: none;
       position: relative;
@@ -130,7 +140,10 @@
       background-position: 0 100%;
       transition: background-size .25s ease, color .25s ease;
     }
-    .nav a:hover { background-size: 100% 1px; }
+
+    .nav a:hover {
+      background-size: 100% 1px;
+    }
 
     .masthead-actions {
       display: flex;
@@ -156,8 +169,17 @@
       box-shadow: var(--shadow);
       transition: transform .2s ease, box-shadow .2s ease, background-color .25s ease;
     }
-    .theme-toggle:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
-    .theme-toggle .icon { font-size: 14px; line-height: 1; }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .theme-toggle .icon {
+      font-size: 14px;
+      line-height: 1;
+    }
+
     .contact-link {
       display: inline-flex;
       align-items: center;
@@ -174,18 +196,21 @@
     /* --- SKETCH WOBBLE CSS --- */
     .sketch-icon {
       filter: url(#sketch-wobble);
-      transform: rotate(-2deg); 
+      transform: rotate(-2deg);
       transition: transform 0.3s ease;
       display: block;
     }
+
     .sketch-icon.inline {
       display: inline-block;
       vertical-align: text-bottom;
       margin-right: 4px;
     }
+
     .sketch-icon:hover {
       transform: rotate(2deg) scale(1.05);
     }
+
     /* ------------------------- */
 
     .hero {
@@ -214,6 +239,7 @@
       z-index: 1;
       pointer-events: none;
       opacity: 0.8;
+      will-change: transform;
     }
 
     .kicker {
@@ -225,8 +251,21 @@
       letter-spacing: 0.1em;
     }
 
-    h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spacing: -0.02em; }
-    h1 { font-size: clamp(58px, 11vw, 146px); line-height: 0.92; max-width: 10ch; }
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(58px, 11vw, 146px);
+      line-height: 0.92;
+      max-width: 10ch;
+    }
+
     .dek {
       margin: 24px 0 0;
       max-width: 60ch;
@@ -239,11 +278,13 @@
       border-top: 2px solid var(--ink);
       padding-top: 24px;
     }
+
     .hero-card p {
       margin: 0 0 20px;
       color: var(--muted);
       font-size: 16px;
     }
+
     .hero-meta {
       display: grid;
       gap: 10px;
@@ -251,14 +292,23 @@
       border-top: 1px solid var(--rule);
       font-size: 14px;
     }
-    .hero-meta span { display: flex; justify-content: space-between; gap: 16px; }
-    .hero-meta strong { font-weight: 700; }
+
+    .hero-meta span {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-meta strong {
+      font-weight: 700;
+    }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-bottom: 1px solid var(--rule);
     }
+
     .stat {
       min-height: 132px;
       padding: 22px;
@@ -266,7 +316,11 @@
       background: color-mix(in oklch, var(--paper) 74%, transparent);
       transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
     }
-    .stat:last-child { border-inline-end: 0; }
+
+    .stat:last-child {
+      border-inline-end: 0;
+    }
+
     .stat b {
       display: block;
       font-family: var(--serif);
@@ -275,6 +329,7 @@
       line-height: 1;
       letter-spacing: -0.02em;
     }
+
     .stat span {
       display: block;
       margin-top: 12px;
@@ -282,12 +337,17 @@
       font-size: 13px;
     }
 
-    section { padding: clamp(56px, 8vw, 100px) 0; border-bottom: 1px solid var(--rule); }
+    section {
+      padding: clamp(56px, 8vw, 100px) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
     .section-grid {
       display: grid;
       grid-template-columns: 260px minmax(0, 1fr);
       gap: clamp(26px, 5vw, 76px);
     }
+
     .section-label {
       position: sticky;
       top: 92px;
@@ -298,18 +358,24 @@
       text-transform: uppercase;
       letter-spacing: 0.09em;
     }
+
     .section-title {
       font-size: clamp(36px, 5.8vw, 76px);
       line-height: 1.02;
       max-width: 14ch;
     }
+
     .prose {
       margin-top: 28px;
       max-width: 74ch;
       color: var(--muted);
       font-size: 18px;
     }
-    .prose p { margin: 0 0 18px; }
+
+    .prose p {
+      margin: 0 0 18px;
+    }
+
     .pull {
       margin: 44px 0 0;
       padding-left: 22px;
@@ -328,7 +394,11 @@
       align-items: start;
       margin-top: 28px;
     }
-    .about-split .prose { margin-top: 0; }
+
+    .about-split .prose {
+      margin-top: 0;
+    }
+
     .about-illustration {
       position: relative;
       background: var(--paper);
@@ -339,11 +409,13 @@
       padding: 40px;
       transition: transform .35s ease, box-shadow .35s ease, border-color .25s ease;
     }
+
     .about-illustration:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-hover);
       border-color: color-mix(in oklch, var(--accent) 30%, var(--rule));
     }
+
     .about-illustration::before {
       content: "";
       position: absolute;
@@ -352,6 +424,7 @@
       background: repeating-linear-gradient(45deg, color-mix(in oklch, var(--rule) 60%, transparent) 0 1px, transparent 1px 12px);
       transition: transform .35s ease;
     }
+
     .about-illustration:hover::before {
       transform: translate(4px, 4px);
     }
@@ -363,13 +436,24 @@
       align-items: start;
       padding: clamp(34px, 5vw, 60px) 0;
     }
-    .proof h2 { font-size: clamp(34px, 4.7vw, 66px); line-height: 1.04; }
-    .proof p { margin: 16px 0 0; color: var(--muted); max-width: 54ch; }
+
+    .proof h2 {
+      font-size: clamp(34px, 4.7vw, 66px);
+      line-height: 1.04;
+    }
+
+    .proof p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
     .proof-links {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
+
     .proof-link {
       display: grid;
       gap: 10px;
@@ -381,7 +465,13 @@
       box-shadow: var(--shadow);
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
-    .proof-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: color-mix(in oklch, var(--accent) 35%, var(--rule)); }
+
+    .proof-link:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in oklch, var(--accent) 35%, var(--rule));
+    }
+
     .proof-link small {
       color: var(--muted);
       font-size: 11px;
@@ -389,6 +479,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
+
     .proof-link strong {
       align-self: end;
       font-family: var(--serif);
@@ -402,6 +493,7 @@
       gap: 18px;
       margin-top: 36px;
     }
+
     .project {
       display: grid;
       grid-template-columns: minmax(240px, 0.42fr) minmax(0, 1fr);
@@ -411,8 +503,16 @@
       border-top: 1px solid var(--rule);
       transition: transform .25s ease, opacity .25s ease;
     }
-    .project:last-child { border-bottom: 1px solid var(--rule); }
-    .project-top { display: grid; gap: 16px; }
+
+    .project:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .project-top {
+      display: grid;
+      gap: 16px;
+    }
+
     .project-preview {
       position: relative;
       min-height: 210px;
@@ -425,7 +525,13 @@
         var(--surface-soft);
       transition: transform .35s ease, box-shadow .35s ease, border-color .25s ease, opacity .35s ease;
     }
-    .project:hover .project-preview { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: color-mix(in oklch, var(--accent) 30%, var(--rule)); }
+
+    .project:hover .project-preview {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in oklch, var(--accent) 30%, var(--rule));
+    }
+
     .project-preview img {
       position: absolute;
       inset: 0;
@@ -435,9 +541,11 @@
       z-index: 0;
       transition: transform .4s ease;
     }
+
     .project:hover .project-preview img {
       transform: scale(1.03);
     }
+
     .project-preview::after {
       content: "";
       position: absolute;
@@ -446,6 +554,7 @@
       background: linear-gradient(180deg, transparent 52%, color-mix(in oklch, var(--accent) 22%, transparent) 100%);
       opacity: 0.85;
     }
+
     .project-preview .preview-label {
       position: absolute;
       z-index: 1;
@@ -458,7 +567,12 @@
       text-transform: uppercase;
     }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .tag {
       padding: 5px 10px;
       border: 1px solid var(--rule);
@@ -469,15 +583,29 @@
       white-space: nowrap;
     }
 
-    .project-body { display: grid; gap: 18px; }
+    .project-body {
+      display: grid;
+      gap: 18px;
+    }
+
     .project-heading {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 18px;
       align-items: start;
     }
-    .project h3 { font-size: clamp(28px, 3vw, 42px); line-height: 1.05; }
-    .project p { margin: 10px 0 0; color: var(--muted); max-width: 58ch; }
+
+    .project h3 {
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.05;
+    }
+
+    .project p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
     .highlight {
       margin: 12px 0 0;
       padding-left: 16px;
@@ -485,24 +613,31 @@
       color: var(--ink);
       font-size: 15px;
     }
-    .highlight strong { color: var(--accent); }
+
+    .highlight strong {
+      color: var(--accent);
+    }
+
     .case-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
+
     .case-item {
       min-height: 138px;
       padding: 14px;
       border: 1px solid var(--rule);
       background: var(--surface-soft);
     }
+
     .case-item p {
       margin: 10px 0 0;
       font-size: 14px;
       line-height: 1.45;
       color: var(--ink);
     }
+
     .case-label,
     .impact-label,
     .mini-label {
@@ -512,6 +647,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
+
     .project-meta {
       display: flex;
       flex-wrap: wrap;
@@ -520,6 +656,7 @@
       justify-content: space-between;
       padding-top: 2px;
     }
+
     .impact-list {
       margin: 0;
       padding: 0;
@@ -529,7 +666,12 @@
       color: var(--muted);
       font-size: 14px;
     }
-    .impact-list li::before { content: "- "; color: var(--accent); }
+
+    .impact-list li::before {
+      content: "- ";
+      color: var(--accent);
+    }
+
     .project a {
       display: inline-block;
       padding-top: 4px;
@@ -540,7 +682,10 @@
       white-space: nowrap;
       transition: transform .2s ease, color .2s ease;
     }
-    .project a:hover { transform: translateX(2px); }
+
+    .project a:hover {
+      transform: translateX(2px);
+    }
 
     .skills {
       display: grid;
@@ -548,11 +693,20 @@
       gap: 34px;
       margin-top: 36px;
     }
+
     .skill-block {
       padding-top: 18px;
       border-top: 1px solid var(--ink);
     }
-    .skill-block h3 { display: flex; align-items: center; gap: 10px; font-size: 28px; margin-bottom: 14px; }
+
+    .skill-block h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
     .skill-block ul {
       display: flex;
       flex-wrap: wrap;
@@ -568,6 +722,7 @@
       gap: 18px;
       margin-top: 36px;
     }
+
     .credential {
       min-height: 176px;
       padding: 22px;
@@ -575,10 +730,32 @@
       background: var(--surface-soft);
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
-    .credential:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: color-mix(in oklch, var(--accent) 35%, var(--rule)); }
-    .credential small { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-    .credential h3 { margin-top: 14px; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.08; }
-    .credential a { display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 800; }
+
+    .credential:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in oklch, var(--accent) 35%, var(--rule));
+    }
+
+    .credential small {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .credential h3 {
+      margin-top: 14px;
+      font-size: clamp(26px, 2.8vw, 38px);
+      line-height: 1.08;
+    }
+
+    .credential a {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 800;
+    }
 
     .contact-panel {
       display: grid;
@@ -587,12 +764,19 @@
       align-items: end;
       padding: clamp(34px, 5vw, 62px) 0;
     }
-    .contact-panel h2 { max-width: 12ch; font-size: clamp(48px, 7vw, 94px); line-height: 0.98; }
+
+    .contact-panel h2 {
+      max-width: 12ch;
+      font-size: clamp(48px, 7vw, 94px);
+      line-height: 0.98;
+    }
+
     .contact-actions {
       display: grid;
       gap: 12px;
       min-width: 240px;
     }
+
     .button {
       display: inline-flex;
       align-items: center;
@@ -609,10 +793,13 @@
       text-decoration: none;
       text-transform: uppercase;
       box-shadow: var(--shadow);
-      transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+      transition: box-shadow .2s ease, background-color .2s ease;
     }
-    .button:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-    .button.secondary { background: transparent; color: var(--ink); }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
 
     footer {
       display: flex;
@@ -623,7 +810,12 @@
       font-size: 12px;
       flex-wrap: wrap;
     }
-    .footer-note { font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .footer-note {
+      font-family: var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
 
     .reveal {
       opacity: 0;
@@ -631,55 +823,226 @@
       transition: opacity .75s ease, transform .75s ease;
       will-change: opacity, transform;
     }
+
     .reveal.in-view {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .counting { font-variant-numeric: tabular-nums; }
+    .counting {
+      font-variant-numeric: tabular-nums;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .reveal { opacity: 1; transform: none; }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     @media (max-width: 980px) {
-      .masthead { grid-template-columns: auto 1fr auto; }
-      .nav { order: 3; grid-column: 1 / -1; justify-content: flex-start; overflow-x: auto; padding-top: 2px; }
-      .contact-link { justify-self: end; }
-      .hero, .section-grid, .proof, .contact-panel { grid-template-columns: 1fr; }
-      .hero { min-height: auto; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .stat:nth-child(2) { border-inline-end: 0; }
-      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
-      .section-label { position: static; }
-      .project { grid-template-columns: 1fr; gap: 18px; }
-      .project-heading { grid-template-columns: 1fr; }
-      .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .about-split { grid-template-columns: 1fr; }
-      .about-illustration { max-width: 400px; margin: 0 auto; }
+      .masthead {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .nav {
+        order: 3;
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-top: 2px;
+      }
+
+      .contact-link {
+        justify-self: end;
+      }
+
+      .hero,
+      .section-grid,
+      .proof,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat:nth-child(2) {
+        border-inline-end: 0;
+      }
+
+      .stat:nth-child(-n+2) {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .section-label {
+        position: static;
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .project-heading {
+        grid-template-columns: 1fr;
+      }
+
+      .case-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-split {
+        grid-template-columns: 1fr;
+      }
+
+      .about-illustration {
+        max-width: 400px;
+        margin: 0 auto;
+      }
     }
 
     @media (max-width: 620px) {
-      .page { width: min(100% - 28px, 1180px); }
-      .masthead { padding: 14px 0; }
-      .wordmark { width: 38px; height: 38px; font-size: 18px; }
-      h1 { font-size: clamp(50px, 17vw, 82px); }
-      .stats, .skills, .credential-grid, .proof-links, .case-grid { grid-template-columns: 1fr; }
-      .stat { border-inline-end: 0; border-bottom: 1px solid var(--rule); }
-      .stat:last-child { border-bottom: 0; }
-      .pull { padding-left: 16px; }
-      footer { flex-direction: column; }
+      .page {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .masthead {
+        padding: 14px 0;
+      }
+
+      .wordmark {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+      }
+
+      h1 {
+        font-size: clamp(50px, 17vw, 82px);
+      }
+
+      .stats,
+      .skills,
+      .credential-grid,
+      .proof-links,
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .pull {
+        padding-left: 16px;
+      }
+
+      footer {
+        flex-direction: column;
+      }
     }
+
+    .logo-json {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.3s ease;
+    }
+
+    .logo-json .brace {
+      color: var(--accent);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .logo-json:hover {
+      color: var(--accent);
+    }
+
+    .logo-json:hover .brace:first-child {
+      transform: translateX(-4px);
+    }
+
+    .logo-json:hover .brace:last-child {
+      transform: translateX(4px);
+    }
+
+    /* --- CUSTOM MINIMALIST CURSOR --- */
+    @media (pointer: fine) {
+      body, a, button, input, textarea, .project {
+        cursor: none !important;
+      }
+      .custom-cursor {
+        position: fixed;
+        top: 0; left: 0;
+        width: 10px; height: 10px;
+        background-color: var(--ink);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99999;
+        transform: translate(-50%, -50%);
+        transition: width 0.3s cubic-bezier(0.2, 0, 0.2, 1), height 0.3s cubic-bezier(0.2, 0, 0.2, 1), background-color 0.3s;
+      }
+      .custom-cursor.active {
+        width: 50px; height: 50px;
+        background-color: color-mix(in oklch, var(--accent) 25%, transparent);
+        border: 1px solid var(--accent);
+        backdrop-filter: blur(1px);
+      }
+    }
+
+    /* --- HIGH-END SVG GRAIN OVERLAY --- */
+    .noise-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.05;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .noise-overlay { opacity: 0.03; }
+    }
+    html[data-theme="dark"] .noise-overlay { opacity: 0.03; }
   </style>
 </head>
+
 <body>
+  <div class="custom-cursor" id="custom-cursor"></div>
+  
+  <svg class="noise-overlay" xmlns="http://www.w3.org/2000/svg">
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
 
   <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
     <defs>
@@ -694,7 +1057,9 @@
 
   <div class="page" id="top">
     <header class="masthead" aria-label="Site header">
-      <a class="wordmark" href="#top" aria-label="Anirudh Mukund Kumar home">AM</a>
+      <a class="logo-json" href="#top" aria-label="Anirudh Mukund Kumar home">
+        <span class="brace">{</span> AK <span class="brace">}</span>
+      </a>
       <nav class="nav" aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
@@ -717,17 +1082,22 @@
         <div class="hero-content">
           <p class="kicker">Data analyst portfolio / Gen AI workflows</p>
           <h1 id="hero-title">Anirudh Mukund Kumar</h1>
-          <p class="dek">Aspiring data analyst building around SQL, Python, Excel, Tableau, and Gen AI-assisted workflows — with projects that focus on customer behavior, dashboards, web apps, and AI product thinking.</p>
+          <p class="dek">Aspiring data analyst building around SQL, Python, Excel, Tableau, and Gen AI-assisted
+            workflows — with projects that focus on customer behavior, dashboards, web apps, and AI product thinking.
+          </p>
         </div>
         <aside class="hero-card hero-content" aria-label="Recruiter summary">
-          <svg class="sketch-icon" width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px; color: var(--accent);">
+          <svg class="sketch-icon" width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+            stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+            style="margin-bottom: 16px; color: var(--accent);">
             <rect x="20" y="50" width="12" height="30" />
             <rect x="40" y="30" width="12" height="50" />
             <rect x="60" y="60" width="12" height="20" />
-            <circle cx="50" cy="45" r="25" fill="var(--paper)" stroke="currentColor"/>
+            <circle cx="50" cy="45" r="25" fill="var(--paper)" stroke="currentColor" />
             <path d="M68 63 L85 80" stroke-width="5" />
           </svg>
-          <p>I like turning raw data into clear decisions. My work combines analysis, visualization, and practical web development so the final output is useful, not just technical.</p>
+          <p>I like turning raw data into clear decisions. My work combines analysis, visualization, and practical web
+            development so the final output is useful, not just technical.</p>
           <div class="hero-meta">
             <span><strong>Status</strong> Student</span>
             <span><strong>Focus</strong> Data analyst internship</span>
@@ -738,36 +1108,44 @@
 
       <div class="stats" aria-label="Portfolio highlights">
         <div class="stat reveal" data-reveal>
-          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--accent);">
-            <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/>
-            <path d="M3 13h18"/>
+          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            style="margin-bottom: 12px; color: var(--accent);">
+            <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z" />
+            <path d="M3 13h18" />
           </svg>
           <b class="countup" data-count="5" data-suffix="">0</b>
           <span>public projects across analytics, dashboards, web development, and generative AI</span>
         </div>
         <div class="stat reveal" data-reveal>
-          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--accent);">
-            <path d="M4 2v20l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2V2l-2 2-2-2-2 2-2-2-2 2-2-2-2 2Z"/>
-            <path d="M8 6h8M8 10h8M8 14h4"/>
+          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            style="margin-bottom: 12px; color: var(--accent);">
+            <path d="M4 2v20l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2V2l-2 2-2-2-2 2-2-2-2 2-2-2-2 2Z" />
+            <path d="M8 6h8M8 10h8M8 14h4" />
           </svg>
           <b class="countup" data-count="23000" data-suffix="+">0</b>
           <span>transactions analyzed in the RFM customer segmentation project</span>
         </div>
         <div class="stat reveal" data-reveal>
-          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--accent);">
-            <path d="M3 3v18h18"/>
-            <path d="m19 9-5 5-4-4-7 7"/>
-            <path d="M14 9h5v5"/>
+          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            style="margin-bottom: 12px; color: var(--accent);">
+            <path d="M3 3v18h18" />
+            <path d="m19 9-5 5-4-4-7 7" />
+            <path d="M14 9h5v5" />
           </svg>
           <b class="countup" data-count="35258" data-prefix="$">0</b>
           <span>dashboard revenue metric highlighted in the Excel sales and delivery project</span>
         </div>
         <div class="stat reveal" data-reveal>
-          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--accent);">
-            <circle cx="12" cy="12" r="10"/>
-            <circle cx="12" cy="12" r="6"/>
-            <circle cx="12" cy="12" r="2"/>
-            <path d="M22 2 13 11"/>
+          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            style="margin-bottom: 12px; color: var(--accent);">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="6" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="M22 2 13 11" />
           </svg>
           <b class="countup" data-count="1" data-suffix="">0</b>
           <span>goal: internship-ready work that shows analysis, execution, and communication</span>
@@ -780,11 +1158,14 @@
             <div>
               <p class="kicker">Proof / fast links</p>
               <h2 id="proof-title">The essentials, grouped for a quick first look.</h2>
-              <p>Resume, code, professional profile, and certificates are separated from the projects so a recruiter can verify the basics quickly.</p>
+              <p>Resume, code, professional profile, and certificates are separated from the projects so a recruiter can
+                verify the basics quickly.</p>
             </div>
-            <svg class="sketch-icon" width="80" height="80" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; display: none; @media(min-width: 620px) { display: block; }">
+            <svg class="sketch-icon" width="80" height="80" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+              stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+              style="flex-shrink: 0; display: none; @media(min-width: 620px) { display: block; }">
               <circle cx="50" cy="50" r="40" stroke-dasharray="15 5" />
-              <path d="M30 50 L45 65 L75 30" stroke-width="6" stroke="var(--accent)"/>
+              <path d="M30 50 L45 65 L75 30" stroke-width="6" stroke="var(--accent)" />
             </svg>
           </div>
           <div class="proof-links" aria-label="Portfolio proof links">
@@ -796,7 +1177,8 @@
               <small>Code profile</small>
               <strong>GitHub</strong>
             </a>
-            <a class="proof-link" href="https://www.linkedin.com/in/anirudh-kumar-870995298/" target="_blank" rel="noreferrer">
+            <a class="proof-link" href="https://www.linkedin.com/in/anirudh-kumar-870995298/" target="_blank"
+              rel="noreferrer">
               <small>Professional profile</small>
               <strong>LinkedIn</strong>
             </a>
@@ -812,20 +1194,27 @@
         <div class="section-grid">
           <div class="section-label">About</div>
           <div>
-            <h2 class="section-title" id="about-title">A computer engineering student building the bridge between analytics work and AI leverage.</h2>
+            <h2 class="section-title" id="about-title">A computer engineering student building the bridge between
+              analytics work and AI leverage.</h2>
             <div class="about-split">
               <div>
                 <div class="prose">
-                  <p>I focus on the practical side of data work: cleaning messy data, finding patterns, building dashboards, and using Gen AI where it actually saves time. I want the final output to be understandable to a recruiter, a manager, or a teammate at a glance.</p>
-                  <p>The idea is simple: use tools like Python, SQL, Excel, Tableau, and AI to move faster through repetitive steps, then spend more time on judgment, interpretation, and communication.</p>
+                  <p>I focus on the practical side of data work: cleaning messy data, finding patterns, building
+                    dashboards, and using Gen AI where it actually saves time. I want the final output to be
+                    understandable to a recruiter, a manager, or a teammate at a glance.</p>
+                  <p>The idea is simple: use tools like Python, SQL, Excel, Tableau, and AI to move faster through
+                    repetitive steps, then spend more time on judgment, interpretation, and communication.</p>
                 </div>
-                <blockquote class="pull">The best portfolio is not the one with the most projects. It is the one that makes your thinking easy to see.</blockquote>
+                <blockquote class="pull">The best portfolio is not the one with the most projects. It is the one that
+                  makes your thinking easy to see.</blockquote>
               </div>
               <div class="about-illustration reveal" data-reveal>
-                <svg class="sketch-icon" width="160" height="160" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="sketch-icon" width="160" height="160" viewBox="0 0 100 100" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M30 30 L10 50 L30 70" />
                   <path d="M70 30 L90 50 L70 70" />
-                  <path d="M50 20 L55 40 L75 45 L55 50 L50 70 L45 50 L25 45 L45 40 Z" stroke="var(--accent)" fill="var(--accent-soft)"/>
+                  <path d="M50 20 L55 40 L75 45 L55 50 L50 70 L45 50 L25 45 L45 40 Z" stroke="var(--accent)"
+                    fill="var(--accent-soft)" />
                 </svg>
               </div>
             </div>
@@ -837,13 +1226,15 @@
         <div class="section-grid">
           <div class="section-label">Selected work</div>
           <div>
-            <h2 class="section-title" id="projects-title">Projects that show analysis, product thinking, and hands-on engineering range.</h2>
+            <h2 class="section-title" id="projects-title">Projects that show analysis, product thinking, and hands-on
+              engineering range.</h2>
 
             <div class="project-list">
               <article class="project reveal" data-reveal>
                 <div class="project-top">
                   <div class="project-preview" aria-label="Dashboard screenshot">
-                    <img src="screen-shots/E-Commerce_Sales&Delivery_Intelligence_Dashboard.png" alt="Dashboard preview" loading="lazy" />
+                    <img src="screen-shots/E-Commerce_Sales&Delivery_Intelligence_Dashboard.png" alt="Dashboard preview"
+                      loading="lazy" />
                     <span class="preview-label">Featured · dashboard screenshot</span>
                   </div>
                   <div class="tags">
@@ -857,11 +1248,15 @@
                   <div class="project-heading">
                     <div>
                       <h3>E-Commerce Sales & Delivery Intelligence Dashboard</h3>
-                      <p>Interactive Excel dashboard for analyzing e-commerce sales performance, delivery metrics, and regional revenue trends.</p>
-                      <p class="highlight"><strong>Why it matters:</strong> it shows how a dashboard can turn sales, delivery, and payment data into a single view for faster business decisions.</p>
+                      <p>Interactive Excel dashboard for analyzing e-commerce sales performance, delivery metrics, and
+                        regional revenue trends.</p>
+                      <p class="highlight"><strong>Why it matters:</strong> it shows how a dashboard can turn sales,
+                        delivery, and payment data into a single view for faster business decisions.</p>
                     </div>
-                    <a href="https://github.com/AnirudhMKumar/ecommerce-sales-delivery-dashboard" target="_blank" rel="noreferrer">
-                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="https://github.com/AnirudhMKumar/ecommerce-sales-delivery-dashboard" target="_blank"
+                      rel="noreferrer">
+                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 12h14" />
                         <path d="m12 5 7 7-7 7" />
                       </svg>
@@ -871,7 +1266,8 @@
                   <div class="case-grid" aria-label="Dashboard case study sections">
                     <div class="case-item">
                       <span class="case-label">Problem</span>
-                      <p>Track revenue, delivery status, and regional performance in one place instead of reviewing separate reports.</p>
+                      <p>Track revenue, delivery status, and regional performance in one place instead of reviewing
+                        separate reports.</p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Tools</span>
@@ -879,16 +1275,20 @@
                     </div>
                     <div class="case-item">
                       <span class="case-label">Process</span>
-                      <p>Prepared the data, built interactive filters, and organized the dashboard around fast scanning and comparison.</p>
+                      <p>Prepared the data, built interactive filters, and organized the dashboard around fast scanning
+                        and comparison.</p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Outcome</span>
-                      <p>Created a dashboard with revenue, delivery, and product insights, including KPI cards for <strong>$35,258</strong> revenue, <strong>76%</strong> fast deliveries, and top product tracking.</p>
+                      <p>Created a dashboard with revenue, delivery, and product insights, including KPI cards for
+                        <strong>$35,258</strong> revenue, <strong>76%</strong> fast deliveries, and top product
+                        tracking.</p>
                     </div>
                   </div>
                   <div class="project-meta">
                     <ul class="impact-list" aria-label="Dashboard impact">
-                      <li><span class="impact-label">Impact</span> Built interactive slicers for region, delivery status, and payment method.</li>
+                      <li><span class="impact-label">Impact</span> Built interactive slicers for region, delivery
+                        status, and payment method.</li>
                       <li>Practiced executive-style reporting with clean, readable KPI design.</li>
                     </ul>
                   </div>
@@ -912,11 +1312,14 @@
                   <div class="project-heading">
                     <div>
                       <h3>Customer RFM Analysis</h3>
-                      <p>Customer segmentation project using Recency, Frequency, and Monetary analysis to identify customer groups and marketing opportunities.</p>
-                      <p class="highlight"><strong>Why it matters:</strong> it shows how transaction data can be turned into a customer targeting framework instead of a flat spreadsheet.</p>
+                      <p>Customer segmentation project using Recency, Frequency, and Monetary analysis to identify
+                        customer groups and marketing opportunities.</p>
+                      <p class="highlight"><strong>Why it matters:</strong> it shows how transaction data can be turned
+                        into a customer targeting framework instead of a flat spreadsheet.</p>
                     </div>
                     <a href="https://github.com/AnirudhMKumar/Customer-RFM-Analysis" target="_blank" rel="noreferrer">
-                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 12h14" />
                         <path d="m12 5 7 7-7 7" />
                       </svg>
@@ -926,7 +1329,8 @@
                   <div class="case-grid" aria-label="RFM case study sections">
                     <div class="case-item">
                       <span class="case-label">Problem</span>
-                      <p>Identify high-value, loyal, at-risk, and inactive customers using buying behavior instead of treating everyone the same.</p>
+                      <p>Identify high-value, loyal, at-risk, and inactive customers using buying behavior instead of
+                        treating everyone the same.</p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Tools</span>
@@ -934,16 +1338,19 @@
                     </div>
                     <div class="case-item">
                       <span class="case-label">Process</span>
-                      <p>Worked with <strong>23,000+</strong> transactions from <strong>1,000</strong> customers, calculated RFM scores, and grouped customers into business-ready segments.</p>
+                      <p>Worked with <strong>23,000+</strong> transactions from <strong>1,000</strong> customers,
+                        calculated RFM scores, and grouped customers into business-ready segments.</p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Outcome</span>
-                      <p>Built a repeatable segmentation workflow with groups such as Champions, Loyal Customers, Potential Loyalists, Big Spenders, At Risk, and Lost.</p>
+                      <p>Built a repeatable segmentation workflow with groups such as Champions, Loyal Customers,
+                        Potential Loyalists, Big Spenders, At Risk, and Lost.</p>
                     </div>
                   </div>
                   <div class="project-meta">
                     <ul class="impact-list" aria-label="RFM impact">
-                      <li><span class="impact-label">Impact</span> Used Pareto analysis to show how a small group of customers drives disproportionate revenue.</li>
+                      <li><span class="impact-label">Impact</span> Used Pareto analysis to show how a small group of
+                        customers drives disproportionate revenue.</li>
                       <li>Created a marketing-friendly way to think about retention and reactivation.</li>
                     </ul>
                   </div>
@@ -967,11 +1374,15 @@
                   <div class="project-heading">
                     <div>
                       <h3>Full-Stack Java Web Dev Journey</h3>
-                      <p>A structured collection of Java web development exercises and projects, ranging from Core Java to Jakarta EE and full web applications.</p>
-                      <p class="highlight"><strong>Why it matters:</strong> it shows backend understanding, documentation habits, and steady progress across the web stack.</p>
+                      <p>A structured collection of Java web development exercises and projects, ranging from Core Java
+                        to Jakarta EE and full web applications.</p>
+                      <p class="highlight"><strong>Why it matters:</strong> it shows backend understanding,
+                        documentation habits, and steady progress across the web stack.</p>
                     </div>
-                    <a href="https://github.com/AnirudhMKumar/Full-Stack-Java-Web-Dev-Journey" target="_blank" rel="noreferrer">
-                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="https://github.com/AnirudhMKumar/Full-Stack-Java-Web-Dev-Journey" target="_blank"
+                      rel="noreferrer">
+                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 12h14" />
                         <path d="m12 5 7 7-7 7" />
                       </svg>
@@ -981,24 +1392,29 @@
                   <div class="case-grid" aria-label="Java journey case study sections">
                     <div class="case-item">
                       <span class="case-label">Problem</span>
-                      <p>Build a stronger foundation in server-side development and how data moves through web applications.</p>
+                      <p>Build a stronger foundation in server-side development and how data moves through web
+                        applications.</p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Tools</span>
-                      <p>Core Java, JDBC, databases, Servlets, JSP, frontend basics, and capstone web application work.</p>
+                      <p>Core Java, JDBC, databases, Servlets, JSP, frontend basics, and capstone web application work.
+                      </p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Process</span>
-                      <p>Kept the work organized into course sections: Core Java, JDBC/Databases, Servlets/JSP, capstone apps, and frontend development.</p>
+                      <p>Kept the work organized into course sections: Core Java, JDBC/Databases, Servlets/JSP, capstone
+                        apps, and frontend development.</p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Outcome</span>
-                      <p>Built a public learning trail that shows consistency, backend awareness, and web app fundamentals.</p>
+                      <p>Built a public learning trail that shows consistency, backend awareness, and web app
+                        fundamentals.</p>
                     </div>
                   </div>
                   <div class="project-meta">
                     <ul class="impact-list" aria-label="Java journey impact">
-                      <li><span class="impact-label">Impact</span> Helps connect analytics work with how real web systems store and serve data.</li>
+                      <li><span class="impact-label">Impact</span> Helps connect analytics work with how real web
+                        systems store and serve data.</li>
                       <li>Shows that you can learn in a structured way, not only finish one-off tutorials.</li>
                     </ul>
                   </div>
@@ -1022,11 +1438,15 @@
                   <div class="project-heading">
                     <div>
                       <h3>Shopsphere E-Commerce Project</h3>
-                      <p>A full-stack Java e-commerce web application featuring user authentication, product catalogs, shopping carts, and order management.</p>
-                      <p class="highlight"><strong>Why it matters:</strong> it connects frontend pages with the backend systems that create real business data.</p>
+                      <p>A full-stack Java e-commerce web application featuring user authentication, product catalogs,
+                        shopping carts, and order management.</p>
+                      <p class="highlight"><strong>Why it matters:</strong> it connects frontend pages with the backend
+                        systems that create real business data.</p>
                     </div>
-                    <a href="https://github.com/AnirudhMKumar/Shopsphere-ecommerce-project" target="_blank" rel="noreferrer">
-                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="https://github.com/AnirudhMKumar/Shopsphere-ecommerce-project" target="_blank"
+                      rel="noreferrer">
+                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 12h14" />
                         <path d="m12 5 7 7-7 7" />
                       </svg>
@@ -1036,7 +1456,8 @@
                   <div class="case-grid" aria-label="Shopsphere case study sections">
                     <div class="case-item">
                       <span class="case-label">Problem</span>
-                      <p>Create an e-commerce flow that feels complete: login, browse products, add to cart, and manage orders.</p>
+                      <p>Create an e-commerce flow that feels complete: login, browse products, add to cart, and manage
+                        orders.</p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Tools</span>
@@ -1044,16 +1465,19 @@
                     </div>
                     <div class="case-item">
                       <span class="case-label">Process</span>
-                      <p>Built the project around product catalog flow, user authentication, cart behavior, and order handling.</p>
+                      <p>Built the project around product catalog flow, user authentication, cart behavior, and order
+                        handling.</p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Outcome</span>
-                      <p>Produced a working e-commerce application that demonstrates both backend and frontend implementation skills.</p>
+                      <p>Produced a working e-commerce application that demonstrates both backend and frontend
+                        implementation skills.</p>
                     </div>
                   </div>
                   <div class="project-meta">
                     <ul class="impact-list" aria-label="Shopsphere impact">
-                      <li><span class="impact-label">Impact</span> Useful as a portfolio piece because it shows how data-rich web apps are structured.</li>
+                      <li><span class="impact-label">Impact</span> Useful as a portfolio piece because it shows how
+                        data-rich web apps are structured.</li>
                       <li>Strong evidence of applying Java beyond coursework into a complete application flow.</li>
                     </ul>
                   </div>
@@ -1077,19 +1501,23 @@
                   <div class="project-heading">
                     <div>
                       <h3>AI Image Generator</h3>
-                      <p>A browser-based AI image generator with prompt enhancement, local history saving, multiple model options, and export features.</p>
-                      <p class="highlight"><strong>Why it matters:</strong> it shows you can build a useful Gen AI experience, not just call a model.</p>
+                      <p>A browser-based AI image generator with prompt enhancement, local history saving, multiple
+                        model options, and export features.</p>
+                      <p class="highlight"><strong>Why it matters:</strong> it shows you can build a useful Gen AI
+                        experience, not just call a model.</p>
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-end;">
                       <a href="https://txt2img-one.vercel.app/" target="_blank" rel="noreferrer">
-                        <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M5 12h14" />
                           <path d="m12 5 7 7-7 7" />
                         </svg>
                         Live Demo
                       </a>
                       <a href="https://github.com/AnirudhMKumar/Txt2Img" target="_blank" rel="noreferrer">
-                        <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M5 12h14" />
                           <path d="m12 5 7 7-7 7" />
                         </svg>
@@ -1100,7 +1528,8 @@
                   <div class="case-grid" aria-label="AI Image Generator case study sections">
                     <div class="case-item">
                       <span class="case-label">Problem</span>
-                      <p>Give users an easy way to generate images from prompts while keeping the workflow fast and simple.</p>
+                      <p>Give users an easy way to generate images from prompts while keeping the workflow fast and
+                        simple.</p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Tools</span>
@@ -1108,16 +1537,19 @@
                     </div>
                     <div class="case-item">
                       <span class="case-label">Process</span>
-                      <p>Built the prompt input flow, enhancement feature, local history, responsive interface, and dark/light mode support.</p>
+                      <p>Built the prompt input flow, enhancement feature, local history, responsive interface, and
+                        dark/light mode support.</p>
                     </div>
                     <div class="case-item">
                       <span class="case-label">Outcome</span>
-                      <p>Created a free, browser-based image generator with no API keys, plus export and clipboard features.</p>
+                      <p>Created a free, browser-based image generator with no API keys, plus export and clipboard
+                        features.</p>
                     </div>
                   </div>
                   <div class="project-meta">
                     <ul class="impact-list" aria-label="AI Image Generator impact">
-                      <li><span class="impact-label">Impact</span> Shows product thinking around AI usability and prompt refinement.</li>
+                      <li><span class="impact-label">Impact</span> Shows product thinking around AI usability and prompt
+                        refinement.</li>
                       <li>Good proof of frontend + AI workflow integration.</li>
                     </ul>
                   </div>
@@ -1132,11 +1564,13 @@
         <div class="section-grid">
           <div class="section-label">Skills</div>
           <div>
-            <h2 class="section-title" id="skills-title">A stack tuned for analytics, automation, and the web systems around data products.</h2>
+            <h2 class="section-title" id="skills-title">A stack tuned for analytics, automation, and the web systems
+              around data products.</h2>
             <div class="skills">
               <div class="skill-block">
                 <h3>
-                  <svg class="sketch-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                  <svg class="sketch-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
                     <path d="M21 12A9 9 0 1 1 12 3a9 9 0 0 1 9 9Z" />
                     <path d="M12 3v9h9" />
                   </svg>
@@ -1152,8 +1586,10 @@
               </div>
               <div class="skill-block">
                 <h3>
-                  <svg class="sketch-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
-                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  <svg class="sketch-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                    <path
+                      d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
                   </svg>
                   Engineering
                 </h3>
@@ -1174,21 +1610,26 @@
         <div class="section-grid">
           <div class="section-label">Credentials</div>
           <div>
-            <svg class="sketch-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px; color: var(--accent);">
+            <svg class="sketch-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              style="margin-bottom: 16px; color: var(--accent);">
               <circle cx="12" cy="8" r="6" />
               <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
             </svg>
-            <h2 class="section-title" id="credentials-title">Recent certifications that support the analytics and Gen AI direction.</h2>
+            <h2 class="section-title" id="credentials-title">Recent certifications that support the analytics and Gen AI
+              direction.</h2>
             <div class="credential-grid">
               <article class="credential reveal" data-reveal>
                 <small>Certification</small>
                 <h3>Generative AI Essentials</h3>
-                <a href="https://courses.career247.skillsnetwork.site/certificates/78e24e76061142b1911e4182c82f1882" target="_blank" rel="noreferrer">Open certificate</a>
+                <a href="https://courses.career247.skillsnetwork.site/certificates/78e24e76061142b1911e4182c82f1882"
+                  target="_blank" rel="noreferrer">Open certificate</a>
               </article>
               <article class="credential reveal" data-reveal>
                 <small>Certification</small>
                 <h3>AI Applications with Python and Flask</h3>
-                <a href="https://courses.career247.skillsnetwork.site/certificates/2f7921e39f6b4648a8d1360eee83b113" target="_blank" rel="noreferrer">Open certificate</a>
+                <a href="https://courses.career247.skillsnetwork.site/certificates/2f7921e39f6b4648a8d1360eee83b113"
+                  target="_blank" rel="noreferrer">Open certificate</a>
               </article>
             </div>
           </div>
@@ -1198,17 +1639,22 @@
       <section id="contact" class="reveal" data-reveal aria-labelledby="contact-title">
         <div class="contact-panel">
           <div style="display: flex; flex-direction: column; gap: 16px;">
-            <svg class="sketch-icon" width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+            <svg class="sketch-icon" width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+              stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
               <path d="M10 50 L90 20 L60 90 L50 60 Z" fill="var(--surface-soft)" />
               <path d="M90 20 L50 60 L40 80" />
-              <path d="M5 85 C 20 95, 30 70, 20 60 C 10 50, -5 70, 10 50" stroke-dasharray="4 4" stroke-width="2" stroke="var(--muted)"/>
+              <path d="M5 85 C 20 95, 30 70, 20 60 C 10 50, -5 70, 10 50" stroke-dasharray="4 4" stroke-width="2"
+                stroke="var(--muted)" />
             </svg>
             <h2 id="contact-title">Available for data analyst internship & job conversations.</h2>
           </div>
           <div class="contact-actions">
-            <a class="button" href="mailto:anirudhmukundkumar@gmail.com">Email Anirudh <span aria-hidden="true">→</span></a>
-            <a class="button secondary" href="https://github.com/AnirudhMKumar" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">→</span></a>
-            <a class="button secondary" href="https://www.linkedin.com/in/anirudh-kumar-870995298/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">→</span></a>
+            <a class="button" href="mailto:anirudhmukundkumar@gmail.com">Email Anirudh <span
+                aria-hidden="true">→</span></a>
+            <a class="button secondary" href="https://github.com/AnirudhMKumar" target="_blank" rel="noreferrer">GitHub
+              <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="https://www.linkedin.com/in/anirudh-kumar-870995298/" target="_blank"
+              rel="noreferrer">LinkedIn <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -1308,13 +1754,13 @@
         return n.toLocaleString('en-US');
       }
 
-      // Hero Canvas Animation
+      // Hero Canvas Animation & Parallax
       const canvas = document.getElementById('hero-canvas');
       if (canvas) {
         const ctx = canvas.getContext('2d');
         let width, height;
         let particles = [];
-        const particleCount = 45; 
+        const particleCount = 45;
         let mouse = { x: null, y: null, radius: 120 };
 
         function resize() {
@@ -1398,21 +1844,57 @@
         }
 
         window.addEventListener('resize', resize);
-        
+
         canvas.parentElement.addEventListener('mousemove', (e) => {
-           const rect = canvas.parentElement.getBoundingClientRect();
-           mouse.x = e.clientX - rect.left;
-           mouse.y = e.clientY - rect.top;
+          const rect = canvas.parentElement.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
         });
         canvas.parentElement.addEventListener('mouseleave', () => {
-           mouse.x = null;
-           mouse.y = null;
+          mouse.x = null;
+          mouse.y = null;
         });
 
         resize();
         animateHero();
+
+        // Parallax scroll effect
+        window.addEventListener('scroll', () => {
+          canvas.style.transform = `translateY(${window.scrollY * 0.35}px)`;
+        });
       }
+
+      // Custom Cursor Logic
+      const cursor = document.getElementById('custom-cursor');
+      if (cursor && matchMedia('(pointer: fine)').matches) {
+        document.addEventListener('mousemove', e => {
+          cursor.style.left = e.clientX + 'px';
+          cursor.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('a, button, input, textarea, .project-preview').forEach(el => {
+          el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+          el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+        });
+      }
+
+      // Magnetic Buttons
+      document.querySelectorAll('.button').forEach(btn => {
+        btn.style.transition = 'transform 0.15s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.2s ease, background-color 0.2s ease';
+        
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
+          btn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = `translate(0px, 0px)`;
+        });
+      });
+
     })();
   </script>
 </body>
+
 </html>
