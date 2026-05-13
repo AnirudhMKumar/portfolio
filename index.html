@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anirudh Mukund Kumar | Data Analyst Portfolio</title>
+  <meta name="description" content="Portfolio of Anirudh Mukund Kumar, aspiring data analyst focused on SQL, Python, Excel, Tableau, and Gen AI workflows." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --paper: #fffdf9;
+      --ink: #1a1a1c;
+      --muted: #6b6964;
+      --rule: #e3dfd7;
+      --accent: #c96442;
+      --accent-soft: color-mix(in oklch, var(--accent) 16%, transparent);
+      --surface-soft: color-mix(in oklch, var(--paper) 82%, transparent);
+      --focus: color-mix(in oklch, var(--accent) 70%, var(--ink));
+      --serif: 'Source Serif 4', Georgia, serif;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #141413;
+      --paper: #1b1b1a;
+      --ink: #f3efe8;
+      --muted: #b0aaa0;
+      --rule: #34322f;
+      --accent: #e48662;
+      --accent-soft: color-mix(in oklch, var(--accent) 20%, transparent);
+      --surface-soft: color-mix(in oklch, var(--paper) 90%, transparent);
+      --focus: color-mix(in oklch, var(--accent) 82%, white);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        color-scheme: dark;
+        --bg: #141413;
+        --paper: #1b1b1a;
+        --ink: #f3efe8;
+        --muted: #b0aaa0;
+        --rule: #34322f;
+        --accent: #e48662;
+        --accent-soft: color-mix(in oklch, var(--accent) 20%, transparent);
+        --surface-soft: color-mix(in oklch, var(--paper) 90%, transparent);
+        --focus: color-mix(in oklch, var(--accent) 82%, white);
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        --shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.38);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 0%, color-mix(in oklch, var(--accent) 8%, transparent), transparent 25%),
+        linear-gradient(90deg, color-mix(in oklch, var(--rule) 38%, transparent) 1px, transparent 1px) 0 0 / 72px 72px,
+        linear-gradient(180deg, color-mix(in oklch, var(--rule) 30%, transparent) 1px, transparent 1px) 0 0 / 72px 72px,
+        var(--bg);
+      font-family: var(--sans);
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    a { color: inherit; text-decoration-color: color-mix(in oklch, var(--accent) 72%, transparent); text-underline-offset: 0.18em; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+      background: color-mix(in oklch, var(--bg) 86%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    .wordmark {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--ink);
+      font-family: var(--serif);
+      font-size: 20px;
+      text-decoration: none;
+      background: var(--paper);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: clamp(12px, 2.8vw, 30px);
+      flex-wrap: wrap;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+    }
+    .nav a {
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 3px;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-size: 0% 1px;
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      transition: background-size .25s ease, color .25s ease;
+    }
+    .nav a:hover { background-size: 100% 1px; }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-self: end;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      cursor: pointer;
+      font: 600 12px var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease, background-color .25s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+    .theme-toggle .icon { font-size: 14px; line-height: 1; }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.55fr);
+      gap: clamp(28px, 6vw, 72px);
+      align-items: end;
+      min-height: calc(100svh - 76px);
+      padding: clamp(56px, 8vw, 96px) 0 42px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .kicker {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(58px, 11vw, 146px); line-height: 0.92; max-width: 10ch; }
+    .dek {
+      margin: 24px 0 0;
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: clamp(19px, 2vw, 27px);
+      line-height: 1.38;
+    }
+
+    .hero-card {
+      border-top: 2px solid var(--ink);
+      padding-top: 24px;
+    }
+    .hero-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .hero-meta {
+      display: grid;
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 14px;
+    }
+    .hero-meta span { display: flex; justify-content: space-between; gap: 16px; }
+    .hero-meta strong { font-weight: 700; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+    .stat {
+      min-height: 132px;
+      padding: 22px;
+      border-inline-end: 1px solid var(--rule);
+      background: color-mix(in oklch, var(--paper) 74%, transparent);
+      transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+    }
+    .stat:last-child { border-inline-end: 0; }
+    .stat b {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(34px, 4vw, 56px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .stat span {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section { padding: clamp(56px, 8vw, 100px) 0; border-bottom: 1px solid var(--rule); }
+    .section-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: clamp(26px, 5vw, 76px);
+    }
+    .section-label {
+      position: sticky;
+      top: 92px;
+      align-self: start;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+    .section-title {
+      font-size: clamp(36px, 5.8vw, 76px);
+      line-height: 1.02;
+      max-width: 14ch;
+    }
+    .prose {
+      margin-top: 28px;
+      max-width: 74ch;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .prose p { margin: 0 0 18px; }
+    .pull {
+      margin: 44px 0 0;
+      padding-left: 22px;
+      border-left: 3px solid var(--accent);
+      max-width: 42ch;
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .about-split {
+      display: grid;
+      grid-template-columns: 1fr minmax(240px, 0.65fr);
+      gap: clamp(24px, 5vw, 64px);
+      align-items: start;
+      margin-top: 28px;
+    }
+    .about-split .prose { margin-top: 0; }
+    .about-illustration {
+      position: relative;
+    }
+    .about-illustration img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--rule);
+      padding: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      transition: transform .35s ease, box-shadow .35s ease, border-color .25s ease;
+    }
+    .about-illustration:hover img {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in oklch, var(--accent) 30%, var(--rule));
+    }
+    .about-illustration::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 12px -12px -12px 12px;
+      background: repeating-linear-gradient(45deg, color-mix(in oklch, var(--rule) 60%, transparent) 0 1px, transparent 1px 12px);
+      transition: transform .35s ease;
+    }
+    .about-illustration:hover::before {
+      transform: translate(4px, 4px);
+    }
+
+    .proof {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(22px, 4vw, 56px);
+      align-items: start;
+      padding: clamp(34px, 5vw, 60px) 0;
+    }
+    .proof h2 { font-size: clamp(34px, 4.7vw, 66px); line-height: 1.04; }
+    .proof p { margin: 16px 0 0; color: var(--muted); max-width: 54ch; }
+    .proof-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .proof-link {
+      display: grid;
+      gap: 10px;
+      min-height: 118px;
+      padding: 18px;
+      border: 1px solid var(--rule);
+      background: var(--surface-soft);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .proof-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: color-mix(in oklch, var(--accent) 35%, var(--rule)); }
+    .proof-link small {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .proof-link strong {
+      align-self: end;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(24px, 2.8vw, 36px);
+      line-height: 1.05;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .project {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.42fr) minmax(0, 1fr);
+      gap: clamp(20px, 4vw, 46px);
+      align-items: start;
+      padding: clamp(28px, 4vw, 44px) 0;
+      border-top: 1px solid var(--rule);
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .project:last-child { border-bottom: 1px solid var(--rule); }
+    .project-top { display: grid; gap: 16px; }
+    .project-preview {
+      position: relative;
+      min-height: 210px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background:
+        linear-gradient(135deg, color-mix(in oklch, var(--accent) 18%, transparent), transparent 42%),
+        repeating-linear-gradient(0deg, color-mix(in oklch, var(--rule) 78%, transparent) 0 1px, transparent 1px 24px),
+        repeating-linear-gradient(90deg, color-mix(in oklch, var(--rule) 66%, transparent) 0 1px, transparent 1px 34px),
+        var(--surface-soft);
+      transition: transform .35s ease, box-shadow .35s ease, border-color .25s ease, opacity .35s ease;
+    }
+    .project:hover .project-preview { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: color-mix(in oklch, var(--accent) 30%, var(--rule)); }
+    .project-preview img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform .4s ease;
+    }
+    .project:hover .project-preview img {
+      transform: scale(1.03);
+    }
+    .project-preview::after {
+      content: "";
+      position: absolute;
+      inset: 76px 20px 20px;
+      border: 1px solid color-mix(in oklch, var(--ink) 18%, transparent);
+      background: linear-gradient(180deg, transparent 52%, color-mix(in oklch, var(--accent) 22%, transparent) 100%);
+      opacity: 0.85;
+    }
+    .project-preview .preview-label {
+      position: absolute;
+      z-index: 1;
+      left: 16px;
+      bottom: 14px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 5px 10px;
+      border: 1px solid var(--rule);
+      background: color-mix(in oklch, var(--paper) 78%, transparent);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .project-body { display: grid; gap: 18px; }
+    .project-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: start;
+    }
+    .project h3 { font-size: clamp(28px, 3vw, 42px); line-height: 1.05; }
+    .project p { margin: 10px 0 0; color: var(--muted); max-width: 58ch; }
+    .highlight {
+      margin: 12px 0 0;
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .highlight strong { color: var(--accent); }
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .case-item {
+      min-height: 138px;
+      padding: 14px;
+      border: 1px solid var(--rule);
+      background: var(--surface-soft);
+    }
+    .case-item p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .case-label,
+    .impact-label,
+    .mini-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-top: 2px;
+    }
+    .impact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .impact-list li::before { content: "- "; color: var(--accent); }
+    .project a {
+      display: inline-block;
+      padding-top: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      transition: transform .2s ease, color .2s ease;
+    }
+    .project a:hover { transform: translateX(2px); }
+
+    .skills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      margin-top: 36px;
+    }
+    .skill-block {
+      padding-top: 18px;
+      border-top: 1px solid var(--ink);
+    }
+    .skill-block h3 { font-size: 28px; margin-bottom: 14px; }
+    .skill-block ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .credential-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .credential {
+      min-height: 176px;
+      padding: 22px;
+      border: 1px solid var(--rule);
+      background: var(--surface-soft);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .credential:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: color-mix(in oklch, var(--accent) 35%, var(--rule)); }
+    .credential small { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .credential h3 { margin-top: 14px; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.08; }
+    .credential a { display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 800; }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 34px;
+      align-items: end;
+      padding: clamp(34px, 5vw, 62px) 0;
+    }
+    .contact-panel h2 { max-width: 12ch; font-size: clamp(48px, 7vw, 94px); line-height: 0.98; }
+    .contact-actions {
+      display: grid;
+      gap: 12px;
+      min-width: 240px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 48px;
+      padding: 12px 16px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .button.secondary { background: transparent; color: var(--ink); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0 42px;
+      color: var(--muted);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-note { font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .75s ease, transform .75s ease;
+      will-change: opacity, transform;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .counting { font-variant-numeric: tabular-nums; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 980px) {
+      .masthead { grid-template-columns: auto 1fr auto; }
+      .nav { order: 3; grid-column: 1 / -1; justify-content: flex-start; overflow-x: auto; padding-top: 2px; }
+      .contact-link { justify-self: end; }
+      .hero, .section-grid, .proof, .contact-panel { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-inline-end: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+      .section-label { position: static; }
+      .project { grid-template-columns: 1fr; gap: 18px; }
+      .project-heading { grid-template-columns: 1fr; }
+      .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-split { grid-template-columns: 1fr; }
+      .about-illustration { max-width: 400px; }
+    }
+
+    @media (max-width: 620px) {
+      .page { width: min(100% - 28px, 1180px); }
+      .masthead { padding: 14px 0; }
+      .wordmark { width: 38px; height: 38px; font-size: 18px; }
+      h1 { font-size: clamp(50px, 17vw, 82px); }
+      .stats, .skills, .credential-grid, .proof-links, .case-grid { grid-template-columns: 1fr; }
+      .stat { border-inline-end: 0; border-bottom: 1px solid var(--rule); }
+      .stat:last-child { border-bottom: 0; }
+      .pull { padding-left: 16px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="masthead" aria-label="Site header">
+      <a class="wordmark" href="#top" aria-label="Anirudh Mukund Kumar home">AM</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#proof">Proof</a>
+        <a href="#credentials">Credentials</a>
+      </nav>
+      <div class="masthead-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+          <span class="icon" id="themeIcon">☾</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <a class="contact-link" href="mailto:anirudhmukundkumar@gmail.com">Contact</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero reveal" data-reveal aria-labelledby="hero-title">
+        <div>
+          <p class="kicker">Data analyst portfolio / Gen AI workflows</p>
+          <h1 id="hero-title">Anirudh Mukund Kumar</h1>
+          <p class="dek">Aspiring data analyst building around SQL, Python, Excel, Tableau, and Gen AI-assisted workflows — with projects that focus on customer behavior, dashboards, web apps, and AI product thinking.</p>
+        </div>
+        <aside class="hero-card" aria-label="Recruiter summary">
+          <p>I like turning raw data into clear decisions. My work combines analysis, visualization, and practical web development so the final output is useful, not just technical.</p>
+          <div class="hero-meta">
+            <span><strong>Status</strong> Student</span>
+            <span><strong>Focus</strong> Data analyst internship</span>
+            <span><strong>Style</strong> Analytics + Gen AI</span>
+          </div>
+        </aside>
+      </section>
+
+      <div class="stats" aria-label="Portfolio highlights">
+        <div class="stat reveal" data-reveal>
+          <b class="countup" data-count="5" data-suffix="">0</b>
+          <span>public projects across analytics, dashboards, web development, and generative AI</span>
+        </div>
+        <div class="stat reveal" data-reveal>
+          <b class="countup" data-count="23000" data-suffix="+">0</b>
+          <span>transactions analyzed in the RFM customer segmentation project</span>
+        </div>
+        <div class="stat reveal" data-reveal>
+          <b class="countup" data-count="35258" data-prefix="$">0</b>
+          <span>dashboard revenue metric highlighted in the Excel sales and delivery project</span>
+        </div>
+        <div class="stat reveal" data-reveal>
+          <b class="countup" data-count="1" data-suffix="">0</b>
+          <span>goal: internship-ready work that shows analysis, execution, and communication</span>
+        </div>
+      </div>
+
+      <section id="proof" class="reveal" data-reveal aria-labelledby="proof-title">
+        <div class="proof">
+          <div>
+            <p class="kicker">Proof / fast links</p>
+            <h2 id="proof-title">The essentials, grouped for a quick first look.</h2>
+            <p>Resume, code, professional profile, and certificates are separated from the projects so a recruiter can verify the basics quickly.</p>
+          </div>
+          <div class="proof-links" aria-label="Portfolio proof links">
+            <a class="proof-link" href="resume.pdf" target="_blank">
+              <small>Resume</small>
+              <strong>Download PDF</strong>
+            </a>
+            <a class="proof-link" href="https://github.com/AnirudhMKumar" target="_blank" rel="noreferrer">
+              <small>Code profile</small>
+              <strong>GitHub</strong>
+            </a>
+            <a class="proof-link" href="https://www.linkedin.com/in/anirudh-kumar-870995298/" target="_blank" rel="noreferrer">
+              <small>Professional profile</small>
+              <strong>LinkedIn</strong>
+            </a>
+            <a class="proof-link" href="#credentials">
+              <small>Certificates</small>
+              <strong>IBM coursework</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="reveal" data-reveal aria-labelledby="about-title">
+        <div class="section-grid">
+          <div class="section-label">About</div>
+          <div>
+            <h2 class="section-title" id="about-title">A computer engineering student building the bridge between analytics work and AI leverage.</h2>
+            <div class="about-split">
+              <div>
+                <div class="prose">
+                  <p>I focus on the practical side of data work: cleaning messy data, finding patterns, building dashboards, and using Gen AI where it actually saves time. I want the final output to be understandable to a recruiter, a manager, or a teammate at a glance.</p>
+                  <p>The idea is simple: use tools like Python, SQL, Excel, Tableau, and AI to move faster through repetitive steps, then spend more time on judgment, interpretation, and communication.</p>
+                </div>
+                <blockquote class="pull">The best portfolio is not the one with the most projects. It is the one that makes your thinking easy to see.</blockquote>
+              </div>
+              <div class="about-illustration reveal" data-reveal>
+                <img src="Anirudh_illustration.jpeg" alt="Illustration of Anirudh with geometric diagrams and orbits" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="reveal" data-reveal aria-labelledby="projects-title">
+        <div class="section-grid">
+          <div class="section-label">Selected work</div>
+          <div>
+            <h2 class="section-title" id="projects-title">Projects that show analysis, product thinking, and hands-on engineering range.</h2>
+
+            <div class="project-list">
+              <article class="project reveal" data-reveal>
+                <div class="project-top">
+                  <div class="project-preview" aria-label="Dashboard screenshot">
+                    <img src="screen-shots/E-Commerce_Sales&Delivery_Intelligence_Dashboard.png" alt="Dashboard preview" loading="lazy" />
+                    <span class="preview-label">Featured · dashboard screenshot</span>
+                  </div>
+                  <div class="tags">
+                    <span class="tag">Excel</span>
+                    <span class="tag">Dashboard</span>
+                    <span class="tag">Sales analytics</span>
+                    <span class="tag">Delivery metrics</span>
+                  </div>
+                </div>
+                <div class="project-body">
+                  <div class="project-heading">
+                    <div>
+                      <h3>E-Commerce Sales & Delivery Intelligence Dashboard</h3>
+                      <p>Interactive Excel dashboard for analyzing e-commerce sales performance, delivery metrics, and regional revenue trends.</p>
+                      <p class="highlight"><strong>Why it matters:</strong> it shows how a dashboard can turn sales, delivery, and payment data into a single view for faster business decisions.</p>
+                    </div>
+                    <a href="https://github.com/AnirudhMKumar/ecommerce-sales-delivery-dashboard" target="_blank" rel="noreferrer">View GitHub</a>
+                  </div>
+                  <div class="case-grid" aria-label="Dashboard case study sections">
+                    <div class="case-item">
+                      <span class="case-label">Problem</span>
+                      <p>Track revenue, delivery status, and regional performance in one place instead of reviewing separate reports.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Tools</span>
+                      <p>Microsoft Excel, pivot tables, charts, slicers, KPI cards, and data cleaning.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Process</span>
+                      <p>Prepared the data, built interactive filters, and organized the dashboard around fast scanning and comparison.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Outcome</span>
+                      <p>Created a dashboard with revenue, delivery, and product insights, including KPI cards for <strong>$35,258</strong> revenue, <strong>76%</strong> fast deliveries, and top product tracking.</p>
+                    </div>
+                  </div>
+                  <div class="project-meta">
+                    <ul class="impact-list" aria-label="Dashboard impact">
+                      <li><span class="impact-label">Impact</span> Built interactive slicers for region, delivery status, and payment method.</li>
+                      <li>Practiced executive-style reporting with clean, readable KPI design.</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project reveal" data-reveal>
+                <div class="project-top">
+                  <div class="project-preview" aria-label="RFM analysis preview">
+                    <img src="screen-shots/rfm_analysis.png" alt="RFM Analysis Dashboard" loading="lazy" />
+                    <span class="preview-label">Customer segmentation · analysis preview</span>
+                  </div>
+                  <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">RFM</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">Customer analytics</span>
+                  </div>
+                </div>
+                <div class="project-body">
+                  <div class="project-heading">
+                    <div>
+                      <h3>Customer RFM Analysis</h3>
+                      <p>Customer segmentation project using Recency, Frequency, and Monetary analysis to identify customer groups and marketing opportunities.</p>
+                      <p class="highlight"><strong>Why it matters:</strong> it shows how transaction data can be turned into a customer targeting framework instead of a flat spreadsheet.</p>
+                    </div>
+                    <a href="https://github.com/AnirudhMKumar/Customer-RFM-Analysis" target="_blank" rel="noreferrer">View GitHub</a>
+                  </div>
+                  <div class="case-grid" aria-label="RFM case study sections">
+                    <div class="case-item">
+                      <span class="case-label">Problem</span>
+                      <p>Identify high-value, loyal, at-risk, and inactive customers using buying behavior instead of treating everyone the same.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Tools</span>
+                      <p>Python, Pandas, NumPy, Matplotlib, Seaborn, Excel, and quantile-based scoring.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Process</span>
+                      <p>Worked with <strong>23,000+</strong> transactions from <strong>1,000</strong> customers, calculated RFM scores, and grouped customers into business-ready segments.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Outcome</span>
+                      <p>Built a repeatable segmentation workflow with groups such as Champions, Loyal Customers, Potential Loyalists, Big Spenders, At Risk, and Lost.</p>
+                    </div>
+                  </div>
+                  <div class="project-meta">
+                    <ul class="impact-list" aria-label="RFM impact">
+                      <li><span class="impact-label">Impact</span> Used Pareto analysis to show how a small group of customers drives disproportionate revenue.</li>
+                      <li>Created a marketing-friendly way to think about retention and reactivation.</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project reveal" data-reveal>
+                <div class="project-top">
+                  <div class="project-preview" aria-label="Full stack Java journey preview">
+                    <img src="screen-shots/java_journey.png" alt="Java Web Dev Code Interface" loading="lazy" />
+                    <span class="preview-label">Learning path · Java / JSP / JDBC</span>
+                  </div>
+                  <div class="tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">JDBC</span>
+                    <span class="tag">Servlets</span>
+                    <span class="tag">JSP</span>
+                  </div>
+                </div>
+                <div class="project-body">
+                  <div class="project-heading">
+                    <div>
+                      <h3>Full-Stack Java Web Dev Journey</h3>
+                      <p>A structured collection of Java web development exercises and projects, ranging from Core Java to Jakarta EE and full web applications.</p>
+                      <p class="highlight"><strong>Why it matters:</strong> it shows backend understanding, documentation habits, and steady progress across the web stack.</p>
+                    </div>
+                    <a href="https://github.com/AnirudhMKumar/Full-Stack-Java-Web-Dev-Journey" target="_blank" rel="noreferrer">View GitHub</a>
+                  </div>
+                  <div class="case-grid" aria-label="Java journey case study sections">
+                    <div class="case-item">
+                      <span class="case-label">Problem</span>
+                      <p>Build a stronger foundation in server-side development and how data moves through web applications.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Tools</span>
+                      <p>Core Java, JDBC, databases, Servlets, JSP, frontend basics, and capstone web application work.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Process</span>
+                      <p>Kept the work organized into course sections: Core Java, JDBC/Databases, Servlets/JSP, capstone apps, and frontend development.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Outcome</span>
+                      <p>Built a public learning trail that shows consistency, backend awareness, and web app fundamentals.</p>
+                    </div>
+                  </div>
+                  <div class="project-meta">
+                    <ul class="impact-list" aria-label="Java journey impact">
+                      <li><span class="impact-label">Impact</span> Helps connect analytics work with how real web systems store and serve data.</li>
+                      <li>Shows that you can learn in a structured way, not only finish one-off tutorials.</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project reveal" data-reveal>
+                <div class="project-top">
+                  <div class="project-preview" aria-label="Shopsphere preview">
+                    <img src="screen-shots/shopsphere_ui.png" alt="Shopsphere E-Commerce UI" loading="lazy" />
+                    <span class="preview-label">E-commerce UI · product flow preview</span>
+                  </div>
+                  <div class="tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">JSP</span>
+                    <span class="tag">Servlets</span>
+                    <span class="tag">MySQL</span>
+                  </div>
+                </div>
+                <div class="project-body">
+                  <div class="project-heading">
+                    <div>
+                      <h3>Shopsphere E-Commerce Project</h3>
+                      <p>A full-stack Java e-commerce web application featuring user authentication, product catalogs, shopping carts, and order management.</p>
+                      <p class="highlight"><strong>Why it matters:</strong> it connects frontend pages with the backend systems that create real business data.</p>
+                    </div>
+                    <a href="https://github.com/AnirudhMKumar/Shopsphere-ecommerce-project" target="_blank" rel="noreferrer">View GitHub</a>
+                  </div>
+                  <div class="case-grid" aria-label="Shopsphere case study sections">
+                    <div class="case-item">
+                      <span class="case-label">Problem</span>
+                      <p>Create an e-commerce flow that feels complete: login, browse products, add to cart, and manage orders.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Tools</span>
+                      <p>JSP, Servlets, MySQL, Java backend logic, and full-stack e-commerce structure.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Process</span>
+                      <p>Built the project around product catalog flow, user authentication, cart behavior, and order handling.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Outcome</span>
+                      <p>Produced a working e-commerce application that demonstrates both backend and frontend implementation skills.</p>
+                    </div>
+                  </div>
+                  <div class="project-meta">
+                    <ul class="impact-list" aria-label="Shopsphere impact">
+                      <li><span class="impact-label">Impact</span> Useful as a portfolio piece because it shows how data-rich web apps are structured.</li>
+                      <li>Strong evidence of applying Java beyond coursework into a complete application flow.</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project reveal" data-reveal>
+                <div class="project-top">
+                  <div class="project-preview" aria-label="Txt2Img preview">
+                    <img src="screen-shots/Txt2Img_screenshot.png" alt="Txt2Img AI Image Generator UI" loading="lazy" />
+                    <span class="preview-label">Gen AI app · prompt workflow preview</span>
+                  </div>
+                  <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">HTML/CSS/JS</span>
+                    <span class="tag">Gen AI</span>
+                    <span class="tag">Puter.js</span>
+                  </div>
+                </div>
+                <div class="project-body">
+                  <div class="project-heading">
+                    <div>
+                      <h3>AI Image Generator</h3>
+                      <p>A browser-based AI image generator with prompt enhancement, local history saving, multiple model options, and export features.</p>
+                      <p class="highlight"><strong>Why it matters:</strong> it shows you can build a useful Gen AI experience, not just call a model.</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-end;">
+                      <a href="https://txt2img-one.vercel.app/" target="_blank" rel="noreferrer">Live Demo</a>
+                      <a href="https://github.com/AnirudhMKumar/Txt2Img" target="_blank" rel="noreferrer">View GitHub</a>
+                    </div>
+                  </div>
+                  <div class="case-grid" aria-label="AI Image Generator case study sections">
+                    <div class="case-item">
+                      <span class="case-label">Problem</span>
+                      <p>Give users an easy way to generate images from prompts while keeping the workflow fast and simple.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Tools</span>
+                      <p>Vanilla HTML, CSS, JavaScript, Puter.js, and model selection logic.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Process</span>
+                      <p>Built the prompt input flow, enhancement feature, local history, responsive interface, and dark/light mode support.</p>
+                    </div>
+                    <div class="case-item">
+                      <span class="case-label">Outcome</span>
+                      <p>Created a free, browser-based image generator with no API keys, plus export and clipboard features.</p>
+                    </div>
+                  </div>
+                  <div class="project-meta">
+                    <ul class="impact-list" aria-label="AI Image Generator impact">
+                      <li><span class="impact-label">Impact</span> Shows product thinking around AI usability and prompt refinement.</li>
+                      <li>Good proof of frontend + AI workflow integration.</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="reveal" data-reveal aria-labelledby="skills-title">
+        <div class="section-grid">
+          <div class="section-label">Skills</div>
+          <div>
+            <h2 class="section-title" id="skills-title">A stack tuned for analytics, automation, and the web systems around data products.</h2>
+            <div class="skills">
+              <div class="skill-block">
+                <h3>Analytics & AI</h3>
+                <ul>
+                  <li class="tag">Python</li>
+                  <li class="tag">SQL</li>
+                  <li class="tag">Excel</li>
+                  <li class="tag">Tableau</li>
+                  <li class="tag">Generative AI</li>
+                </ul>
+              </div>
+              <div class="skill-block">
+                <h3>Engineering</h3>
+                <ul>
+                  <li class="tag">Java</li>
+                  <li class="tag">HTML5</li>
+                  <li class="tag">CSS3</li>
+                  <li class="tag">JavaScript</li>
+                  <li class="tag">MySQL</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="credentials" class="reveal" data-reveal aria-labelledby="credentials-title">
+        <div class="section-grid">
+          <div class="section-label">Credentials</div>
+          <div>
+            <h2 class="section-title" id="credentials-title">Recent certifications that support the analytics and Gen AI direction.</h2>
+            <div class="credential-grid">
+              <article class="credential reveal" data-reveal>
+                <small>Certification</small>
+                <h3>Generative AI Essentials</h3>
+                <a href="https://courses.career247.skillsnetwork.site/certificates/78e24e76061142b1911e4182c82f1882" target="_blank" rel="noreferrer">Open certificate</a>
+              </article>
+              <article class="credential reveal" data-reveal>
+                <small>Certification</small>
+                <h3>AI Applications with Python and Flask</h3>
+                <a href="https://courses.career247.skillsnetwork.site/certificates/2f7921e39f6b4648a8d1360eee83b113" target="_blank" rel="noreferrer">Open certificate</a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal" data-reveal aria-labelledby="contact-title">
+        <div class="contact-panel">
+          <h2 id="contact-title">Available for data analyst internship & job conversations.</h2>
+          <div class="contact-actions">
+            <a class="button" href="mailto:anirudhmukundkumar@gmail.com">Email Anirudh <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="https://github.com/AnirudhMKumar" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="https://www.linkedin.com/in/anirudh-kumar-870995298/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Anirudh Mukund Kumar</span>
+      <span class="footer-note">Data analytics · Generative AI · Python · SQL</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const getSystemTheme = () => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+      const applyTheme = (theme) => {
+        if (theme) {
+          root.setAttribute('data-theme', theme);
+        } else {
+          root.removeAttribute('data-theme');
+        }
+        const current = theme || getSystemTheme();
+        themeLabel.textContent = current === 'dark' ? 'Light' : 'Dark';
+        themeIcon.textContent = current === 'dark' ? '☼' : '☾';
+      };
+
+      const stored = localStorage.getItem('portfolio-theme');
+      applyTheme(stored || '');
+
+      themeToggle.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') || getSystemTheme();
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('portfolio-theme', next);
+        applyTheme(next);
+      });
+
+      const onSystemThemeChange = () => {
+        if (!localStorage.getItem('portfolio-theme')) applyTheme('');
+      };
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq.addEventListener) mq.addEventListener('change', onSystemThemeChange);
+      else if (mq.addListener) mq.addListener(onSystemThemeChange);
+
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      revealEls.forEach((el, i) => {
+        if (!el.style.transitionDelay) {
+          el.style.transitionDelay = `${Math.min(i * 50, 300)}ms`;
+        }
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              if (entry.target.classList.contains('stat')) {
+                animateCounter(entry.target.querySelector('.countup'));
+              }
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('in-view'));
+        document.querySelectorAll('.countup').forEach(animateCounter);
+      }
+
+      function animateCounter(el) {
+        if (!el || el.dataset.done === '1') return;
+        el.dataset.done = '1';
+        const target = Number(el.dataset.count || '0');
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const duration = 1200;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = Math.round(target * eased);
+          el.textContent = `${prefix}${formatNumber(value)}${suffix}`;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function formatNumber(n) {
+        return n.toLocaleString('en-US');
+      }
+    })();
+  </script>
+</body>
+</html>
