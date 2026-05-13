@@ -171,7 +171,26 @@
       text-decoration: none;
     }
 
+    /* --- SKETCH WOBBLE CSS --- */
+    .sketch-icon {
+      filter: url(#sketch-wobble);
+      transform: rotate(-2deg); 
+      transition: transform 0.3s ease;
+      display: block;
+    }
+    .sketch-icon.inline {
+      display: inline-block;
+      vertical-align: text-bottom;
+      margin-right: 4px;
+    }
+    .sketch-icon:hover {
+      transform: rotate(2deg) scale(1.05);
+    }
+    /* ------------------------- */
+
     .hero {
+      position: relative;
+      overflow: hidden;
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.55fr);
       gap: clamp(28px, 6vw, 72px);
@@ -179,6 +198,22 @@
       min-height: calc(100svh - 76px);
       padding: clamp(56px, 8vw, 96px) 0 42px;
       border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.8;
     }
 
     .kicker {
@@ -296,18 +331,15 @@
     .about-split .prose { margin-top: 0; }
     .about-illustration {
       position: relative;
-    }
-    .about-illustration img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border: 1px solid var(--rule);
-      padding: 8px;
       background: var(--paper);
+      border: 1px solid var(--rule);
       box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      padding: 40px;
       transition: transform .35s ease, box-shadow .35s ease, border-color .25s ease;
     }
-    .about-illustration:hover img {
+    .about-illustration:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-hover);
       border-color: color-mix(in oklch, var(--accent) 30%, var(--rule));
@@ -520,7 +552,7 @@
       padding-top: 18px;
       border-top: 1px solid var(--ink);
     }
-    .skill-block h3 { font-size: 28px; margin-bottom: 14px; }
+    .skill-block h3 { display: flex; align-items: center; gap: 10px; font-size: 28px; margin-bottom: 14px; }
     .skill-block ul {
       display: flex;
       flex-wrap: wrap;
@@ -631,7 +663,7 @@
       .project-heading { grid-template-columns: 1fr; }
       .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .about-split { grid-template-columns: 1fr; }
-      .about-illustration { max-width: 400px; }
+      .about-illustration { max-width: 400px; margin: 0 auto; }
     }
 
     @media (max-width: 620px) {
@@ -648,6 +680,18 @@
   </style>
 </head>
 <body>
+
+  <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
+    <defs>
+      <filter id="sketch-wobble" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise">
+          <animate attributeName="seed" values="1;2;3;4;5;6;7;8;9;10" dur="0.8s" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <div class="page" id="top">
     <header class="masthead" aria-label="Site header">
       <a class="wordmark" href="#top" aria-label="Anirudh Mukund Kumar home">AM</a>
@@ -669,12 +713,20 @@
 
     <main>
       <section class="hero reveal" data-reveal aria-labelledby="hero-title">
-        <div>
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
           <p class="kicker">Data analyst portfolio / Gen AI workflows</p>
           <h1 id="hero-title">Anirudh Mukund Kumar</h1>
           <p class="dek">Aspiring data analyst building around SQL, Python, Excel, Tableau, and Gen AI-assisted workflows — with projects that focus on customer behavior, dashboards, web apps, and AI product thinking.</p>
         </div>
-        <aside class="hero-card" aria-label="Recruiter summary">
+        <aside class="hero-card hero-content" aria-label="Recruiter summary">
+          <svg class="sketch-icon" width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px; color: var(--accent);">
+            <rect x="20" y="50" width="12" height="30" />
+            <rect x="40" y="30" width="12" height="50" />
+            <rect x="60" y="60" width="12" height="20" />
+            <circle cx="50" cy="45" r="25" fill="var(--paper)" stroke="currentColor"/>
+            <path d="M68 63 L85 80" stroke-width="5" />
+          </svg>
           <p>I like turning raw data into clear decisions. My work combines analysis, visualization, and practical web development so the final output is useful, not just technical.</p>
           <div class="hero-meta">
             <span><strong>Status</strong> Student</span>
@@ -686,18 +738,37 @@
 
       <div class="stats" aria-label="Portfolio highlights">
         <div class="stat reveal" data-reveal>
+          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--accent);">
+            <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/>
+            <path d="M3 13h18"/>
+          </svg>
           <b class="countup" data-count="5" data-suffix="">0</b>
           <span>public projects across analytics, dashboards, web development, and generative AI</span>
         </div>
         <div class="stat reveal" data-reveal>
+          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--accent);">
+            <path d="M4 2v20l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2V2l-2 2-2-2-2 2-2-2-2 2-2-2-2 2Z"/>
+            <path d="M8 6h8M8 10h8M8 14h4"/>
+          </svg>
           <b class="countup" data-count="23000" data-suffix="+">0</b>
           <span>transactions analyzed in the RFM customer segmentation project</span>
         </div>
         <div class="stat reveal" data-reveal>
+          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--accent);">
+            <path d="M3 3v18h18"/>
+            <path d="m19 9-5 5-4-4-7 7"/>
+            <path d="M14 9h5v5"/>
+          </svg>
           <b class="countup" data-count="35258" data-prefix="$">0</b>
           <span>dashboard revenue metric highlighted in the Excel sales and delivery project</span>
         </div>
         <div class="stat reveal" data-reveal>
+          <svg class="sketch-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--accent);">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="6"/>
+            <circle cx="12" cy="12" r="2"/>
+            <path d="M22 2 13 11"/>
+          </svg>
           <b class="countup" data-count="1" data-suffix="">0</b>
           <span>goal: internship-ready work that shows analysis, execution, and communication</span>
         </div>
@@ -705,10 +776,16 @@
 
       <section id="proof" class="reveal" data-reveal aria-labelledby="proof-title">
         <div class="proof">
-          <div>
-            <p class="kicker">Proof / fast links</p>
-            <h2 id="proof-title">The essentials, grouped for a quick first look.</h2>
-            <p>Resume, code, professional profile, and certificates are separated from the projects so a recruiter can verify the basics quickly.</p>
+          <div style="display: flex; gap: 24px; align-items: flex-start; justify-content: space-between;">
+            <div>
+              <p class="kicker">Proof / fast links</p>
+              <h2 id="proof-title">The essentials, grouped for a quick first look.</h2>
+              <p>Resume, code, professional profile, and certificates are separated from the projects so a recruiter can verify the basics quickly.</p>
+            </div>
+            <svg class="sketch-icon" width="80" height="80" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; display: none; @media(min-width: 620px) { display: block; }">
+              <circle cx="50" cy="50" r="40" stroke-dasharray="15 5" />
+              <path d="M30 50 L45 65 L75 30" stroke-width="6" stroke="var(--accent)"/>
+            </svg>
           </div>
           <div class="proof-links" aria-label="Portfolio proof links">
             <a class="proof-link" href="resume.pdf" target="_blank">
@@ -745,7 +822,11 @@
                 <blockquote class="pull">The best portfolio is not the one with the most projects. It is the one that makes your thinking easy to see.</blockquote>
               </div>
               <div class="about-illustration reveal" data-reveal>
-                <img src="Anirudh_illustration.jpeg" alt="Illustration of Anirudh with geometric diagrams and orbits" loading="lazy" />
+                <svg class="sketch-icon" width="160" height="160" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M30 30 L10 50 L30 70" />
+                  <path d="M70 30 L90 50 L70 70" />
+                  <path d="M50 20 L55 40 L75 45 L55 50 L50 70 L45 50 L25 45 L45 40 Z" stroke="var(--accent)" fill="var(--accent-soft)"/>
+                </svg>
               </div>
             </div>
           </div>
@@ -779,7 +860,13 @@
                       <p>Interactive Excel dashboard for analyzing e-commerce sales performance, delivery metrics, and regional revenue trends.</p>
                       <p class="highlight"><strong>Why it matters:</strong> it shows how a dashboard can turn sales, delivery, and payment data into a single view for faster business decisions.</p>
                     </div>
-                    <a href="https://github.com/AnirudhMKumar/ecommerce-sales-delivery-dashboard" target="_blank" rel="noreferrer">View GitHub</a>
+                    <a href="https://github.com/AnirudhMKumar/ecommerce-sales-delivery-dashboard" target="_blank" rel="noreferrer">
+                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                      View GitHub
+                    </a>
                   </div>
                   <div class="case-grid" aria-label="Dashboard case study sections">
                     <div class="case-item">
@@ -828,7 +915,13 @@
                       <p>Customer segmentation project using Recency, Frequency, and Monetary analysis to identify customer groups and marketing opportunities.</p>
                       <p class="highlight"><strong>Why it matters:</strong> it shows how transaction data can be turned into a customer targeting framework instead of a flat spreadsheet.</p>
                     </div>
-                    <a href="https://github.com/AnirudhMKumar/Customer-RFM-Analysis" target="_blank" rel="noreferrer">View GitHub</a>
+                    <a href="https://github.com/AnirudhMKumar/Customer-RFM-Analysis" target="_blank" rel="noreferrer">
+                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                      View GitHub
+                    </a>
                   </div>
                   <div class="case-grid" aria-label="RFM case study sections">
                     <div class="case-item">
@@ -877,7 +970,13 @@
                       <p>A structured collection of Java web development exercises and projects, ranging from Core Java to Jakarta EE and full web applications.</p>
                       <p class="highlight"><strong>Why it matters:</strong> it shows backend understanding, documentation habits, and steady progress across the web stack.</p>
                     </div>
-                    <a href="https://github.com/AnirudhMKumar/Full-Stack-Java-Web-Dev-Journey" target="_blank" rel="noreferrer">View GitHub</a>
+                    <a href="https://github.com/AnirudhMKumar/Full-Stack-Java-Web-Dev-Journey" target="_blank" rel="noreferrer">
+                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                      View GitHub
+                    </a>
                   </div>
                   <div class="case-grid" aria-label="Java journey case study sections">
                     <div class="case-item">
@@ -926,7 +1025,13 @@
                       <p>A full-stack Java e-commerce web application featuring user authentication, product catalogs, shopping carts, and order management.</p>
                       <p class="highlight"><strong>Why it matters:</strong> it connects frontend pages with the backend systems that create real business data.</p>
                     </div>
-                    <a href="https://github.com/AnirudhMKumar/Shopsphere-ecommerce-project" target="_blank" rel="noreferrer">View GitHub</a>
+                    <a href="https://github.com/AnirudhMKumar/Shopsphere-ecommerce-project" target="_blank" rel="noreferrer">
+                      <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                      View GitHub
+                    </a>
                   </div>
                   <div class="case-grid" aria-label="Shopsphere case study sections">
                     <div class="case-item">
@@ -976,8 +1081,20 @@
                       <p class="highlight"><strong>Why it matters:</strong> it shows you can build a useful Gen AI experience, not just call a model.</p>
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-end;">
-                      <a href="https://txt2img-one.vercel.app/" target="_blank" rel="noreferrer">Live Demo</a>
-                      <a href="https://github.com/AnirudhMKumar/Txt2Img" target="_blank" rel="noreferrer">View GitHub</a>
+                      <a href="https://txt2img-one.vercel.app/" target="_blank" rel="noreferrer">
+                        <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12h14" />
+                          <path d="m12 5 7 7-7 7" />
+                        </svg>
+                        Live Demo
+                      </a>
+                      <a href="https://github.com/AnirudhMKumar/Txt2Img" target="_blank" rel="noreferrer">
+                        <svg class="sketch-icon inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12h14" />
+                          <path d="m12 5 7 7-7 7" />
+                        </svg>
+                        View GitHub
+                      </a>
                     </div>
                   </div>
                   <div class="case-grid" aria-label="AI Image Generator case study sections">
@@ -1018,7 +1135,13 @@
             <h2 class="section-title" id="skills-title">A stack tuned for analytics, automation, and the web systems around data products.</h2>
             <div class="skills">
               <div class="skill-block">
-                <h3>Analytics & AI</h3>
+                <h3>
+                  <svg class="sketch-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                    <path d="M21 12A9 9 0 1 1 12 3a9 9 0 0 1 9 9Z" />
+                    <path d="M12 3v9h9" />
+                  </svg>
+                  Analytics & AI
+                </h3>
                 <ul>
                   <li class="tag">Python</li>
                   <li class="tag">SQL</li>
@@ -1028,7 +1151,12 @@
                 </ul>
               </div>
               <div class="skill-block">
-                <h3>Engineering</h3>
+                <h3>
+                  <svg class="sketch-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  </svg>
+                  Engineering
+                </h3>
                 <ul>
                   <li class="tag">Java</li>
                   <li class="tag">HTML5</li>
@@ -1046,6 +1174,10 @@
         <div class="section-grid">
           <div class="section-label">Credentials</div>
           <div>
+            <svg class="sketch-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px; color: var(--accent);">
+              <circle cx="12" cy="8" r="6" />
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+            </svg>
             <h2 class="section-title" id="credentials-title">Recent certifications that support the analytics and Gen AI direction.</h2>
             <div class="credential-grid">
               <article class="credential reveal" data-reveal>
@@ -1065,7 +1197,14 @@
 
       <section id="contact" class="reveal" data-reveal aria-labelledby="contact-title">
         <div class="contact-panel">
-          <h2 id="contact-title">Available for data analyst internship & job conversations.</h2>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <svg class="sketch-icon" width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+              <path d="M10 50 L90 20 L60 90 L50 60 Z" fill="var(--surface-soft)" />
+              <path d="M90 20 L50 60 L40 80" />
+              <path d="M5 85 C 20 95, 30 70, 20 60 C 10 50, -5 70, 10 50" stroke-dasharray="4 4" stroke-width="2" stroke="var(--muted)"/>
+            </svg>
+            <h2 id="contact-title">Available for data analyst internship & job conversations.</h2>
+          </div>
           <div class="contact-actions">
             <a class="button" href="mailto:anirudhmukundkumar@gmail.com">Email Anirudh <span aria-hidden="true">→</span></a>
             <a class="button secondary" href="https://github.com/AnirudhMKumar" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">→</span></a>
@@ -1167,6 +1306,111 @@
 
       function formatNumber(n) {
         return n.toLocaleString('en-US');
+      }
+
+      // Hero Canvas Animation
+      const canvas = document.getElementById('hero-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        const particleCount = 45; 
+        let mouse = { x: null, y: null, radius: 120 };
+
+        function resize() {
+          width = canvas.parentElement.clientWidth;
+          height = canvas.parentElement.clientHeight;
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.scale(dpr, dpr);
+          initParticles();
+        }
+
+        class Particle {
+          constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 0.4;
+            this.vy = (Math.random() - 0.5) * 0.4;
+            this.baseRadius = Math.random() * 2 + 1;
+            this.radius = this.baseRadius;
+          }
+          draw(accentColor) {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = accentColor;
+            ctx.fill();
+          }
+          update(accentColor) {
+            if (this.x > width || this.x < 0) this.vx = -this.vx;
+            if (this.y > height || this.y < 0) this.vy = -this.vy;
+            this.x += this.vx;
+            this.y += this.vy;
+
+            if (mouse.x != null && mouse.y != null) {
+              let dx = mouse.x - this.x;
+              let dy = mouse.y - this.y;
+              let distance = Math.sqrt(dx * dx + dy * dy);
+              if (distance < mouse.radius) {
+                this.x += dx * 0.015;
+                this.y += dy * 0.015;
+                this.radius = this.baseRadius * 1.5;
+              } else {
+                this.radius = this.baseRadius;
+              }
+            }
+            this.draw(accentColor);
+          }
+        }
+
+        function initParticles() {
+          particles = [];
+          for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+          }
+        }
+
+        function animateHero() {
+          requestAnimationFrame(animateHero);
+          ctx.clearRect(0, 0, width, height);
+
+          const styles = getComputedStyle(document.documentElement);
+          const accent = styles.getPropertyValue('--accent').trim() || '#c96442';
+          const rule = styles.getPropertyValue('--rule').trim() || '#e3dfd7';
+
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i; j < particles.length; j++) {
+              let dx = particles[i].x - particles[j].x;
+              let dy = particles[i].y - particles[j].y;
+              let distance = Math.sqrt(dx * dx + dy * dy);
+              if (distance < 110) {
+                ctx.beginPath();
+                ctx.strokeStyle = rule;
+                ctx.lineWidth = 0.8;
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.stroke();
+              }
+            }
+          }
+          particles.forEach(p => p.update(accent));
+        }
+
+        window.addEventListener('resize', resize);
+        
+        canvas.parentElement.addEventListener('mousemove', (e) => {
+           const rect = canvas.parentElement.getBoundingClientRect();
+           mouse.x = e.clientX - rect.left;
+           mouse.y = e.clientY - rect.top;
+        });
+        canvas.parentElement.addEventListener('mouseleave', () => {
+           mouse.x = null;
+           mouse.y = null;
+        });
+
+        resize();
+        animateHero();
       }
     })();
   </script>
